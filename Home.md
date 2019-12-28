@@ -1,1 +1,1 @@
-Welcome to the mmolib wiki!
+Welcome to the MMOLib wiki!
