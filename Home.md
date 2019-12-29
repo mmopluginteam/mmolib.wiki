@@ -1,1 +1,1 @@
-Welcome to the MMOLib wiki!
+Welcome to the MMOLib documentation! This wiki mainly includes stuff about the plugin API. If you're looking for other information please do visit the MMOCore and MMOItems manuals on the MythicCraft website.
