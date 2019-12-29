@@ -12,6 +12,4 @@ These stat maps are not stored and reset when the server shuts down unlike spigo
 - Using `statMap.addTemporaryModifier(String, StatModifier, long)` you can add a *temporary* stat modifier and specify its duration in milliseconds.
 - Using `statMap.getKeys()` returns all keys from active stat modifiers.
 
-`getTotal()` returns the **final stat value** which takes into account:
-- the base stat value, either calculated based on the player's class if you are running MMOCore or equal to 0 if not
-- the flat and relative stat modifiers
+`getTotal()` returns the **final stat value** which takes into account both the **base stat value**, either calculated based on the player's class if you are running MMOCore or equal to 0 if not as well as **all of the stat modifiers**.
