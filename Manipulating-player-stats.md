@@ -5,10 +5,8 @@ Just like spigot's attribute instances, stat instances feature a map that stores
 - flat stat modifiers, which add a flat amount of some stat
 - relative stat modifiers, which add a set percentage (basically multiply the final stat amount by a constant)
 
-Using `statMap.addModifier(String key, StatModifier modifier)` you can add one stat modifier to the stat instance. The first string parameter is used as key to store that modifier inside the StatInstance map. If two stat modifiers happen to have the same key, the old one will be lost. This key system makes it really easy for extra plugins or addons to add temporary stats to players.
-
-Using the StatModifier constructor, you can create new stat modifiers and specify if the stat modifier is relative or flat: `new StatModifier(double value, boolean relativeIfTrue)`
-
-Using `statMap.addModifier(String, double)` you can quickly add a flat stat modifier.
-
+Using `statMap.addModifier(String key, StatModifier modifier)` you can add one stat modifier to the stat instance. The first string parameter is used as key to store that modifier inside the StatInstance map. If two stat modifiers happen to have the same key, the old one will be lost. This key system makes it really easy for extra plugins or addons to add temporary stats to players.\
 These stat maps are not stored and reset when the server shuts down unlike spigot attribute modifiers.
+- Using the StatModifier constructor, you can create new stat modifiers and specify if the stat modifier is relative or flat: `new StatModifier(double value, boolean relativeIfTrue)`
+- Using `statMap.addModifier(String, double)` you can quickly add a flat stat modifier.
+- Using `statMap.addTemporaryModifier(String, StatModifier, long)` you can add a *temporary* stat modifier and specify its duration in milliseconds.
