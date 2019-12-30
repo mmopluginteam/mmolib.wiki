@@ -18,7 +18,14 @@ public void onAttack(PlayerAttackEvent event) {
     attack.multiplyDamage(3).addDamage(10);
 }
 ```
-This multiplies any player attack damage by 3 and then adds 10 to the total attack damage. Using a temporary listener, you can setup for instance an ability which temporarily increases the player's attack damage. You may also add any type of on-hit effects for skills or weapons by checking the attack type!
+This multiplies any player attack damage by 3 and then adds 10 to the total attack damage. Using a temporary listener, you can setup for instance an ability which temporarily increases the player's attack damage. You may also add any type of on-hit effects for skills or weapons by checking the attack type! Keep in mind this event is called **whenever a player damages another entity.**
 
 _AttackResult_ instances can also be used to register damage from a player to an entity. Using the following method, you can make a player deal X physical/magic/... damage to another target:
 `new AttackResult(10, DamageType.MAGIC, DamageType.SKILL).damage(player, livingEntity);`
+
+## Compatibility with other plugins which have a damage system
+Other plugins with have a damage system need to register their damage info in MMOLib whenever an entity is damaged by a player, so that MMOLib knows that some custom damage is being applied. If MMOLib detects player damage but cannot find the source plugin, it is considered a weapon attack (this is what happens with melee/bow/trident attacks because that type of attack is handled by spigot).
+In order to register that damage info in MMOLib, you need to create an instance of the _DamageHandler_ class and register it in the _DamageManager_ instance of MMOLib using the following method:
+`MMOLib.plugin.getDamage().registerHandler(damageHandler);`
+A damage handler can be registered at any time **after MMOLib has loaded**.
+
