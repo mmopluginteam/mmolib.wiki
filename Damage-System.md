@@ -9,7 +9,7 @@ Attack damage can be increased by several stats including Physical/Magical/Proje
 
 Weapons may deal **critical strikes** which by default multiply damage dealt by 2 (configurable using config.yml) and display firework particles around the target. Skills may deal **skill critical strikes** which displays totem particles around the target while multiplying damage dealt by 1.5 (configurable as well).
 
-## API
+## (API) AttackResult instances
 A class called `AttackResult` is instanced everytime a player deals damage to another entity. This class contains info about the attack including the damage value and the attack damage types. It can be fully manipulated using multiple straight forward getters and setters, for instance:
 ```
 @EventHandler
@@ -22,6 +22,14 @@ This multiplies any player attack damage by 3 and then adds 10 to the total atta
 
 _AttackResult_ instances can also be used to register damage from a player to an entity. Using the following method, you can make a player deal X physical/magic/... damage to another target:
 `new AttackResult(10, DamageType.MAGIC, DamageType.SKILL).damage(player, livingEntity);`
+
+## Using DamageManager
+The _DamageManager_ class can be used to deal damage to entities while triggering the _PlayerAttackEvents_ with the right damage types. It can also be used to deal **no-knockback** damage using the following method:
+```
+DamageManager manager = MMOLib.plugin.getDamage();
+manager.damage(player, livingEntity, new AttackResult(damage, DamageType.MAGIC, DamageType.SKILL), true);
+```
+Setting the boolean parameter to _true_ won't apply any knockback to the target (it temporarily sets its knockback resistance to 100%).
 
 ## Compatibility with other plugins which have a damage system
 Other plugins with have a damage system need to register their damage info in MMOLib whenever an entity is damaged by a player, so that MMOLib knows that some custom damage is being applied. If MMOLib detects player damage but cannot find the source plugin, it is considered a weapon attack (this is what happens with melee/bow/trident attacks because that type of attack is handled by spigot).
