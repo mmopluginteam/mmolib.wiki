@@ -25,6 +25,7 @@ _AttackResult_ instances can also be used to register damage from a player to an
 
 ## Compatibility with other plugins which have a damage system
 Other plugins with have a damage system need to register their damage info in MMOLib whenever an entity is damaged by a player, so that MMOLib knows that some custom damage is being applied. If MMOLib detects player damage but cannot find the source plugin, it is considered a weapon attack (this is what happens with melee/bow/trident attacks because that type of attack is handled by spigot).
+
 In order to register that damage info in MMOLib, you need to create an instance of the _DamageHandler_ class and register it in the _DamageManager_ instance of MMOLib using the following method:
 `MMOLib.plugin.getDamage().registerHandler(damageHandler);`
 A damage handler can be registered at any time **after MMOLib has loaded**.
